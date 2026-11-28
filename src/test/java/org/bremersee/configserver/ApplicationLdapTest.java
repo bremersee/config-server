@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.File;
 import lombok.extern.slf4j.Slf4j;
 import org.assertj.core.api.SoftAssertions;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -94,6 +95,17 @@ class ApplicationLdapTest {
   static void setUp() {
     int embeddedLdapPort = TestSocketUtils.findAvailableTcpPort();
     System.setProperty("spring.ldap.embedded.port", String.valueOf(embeddedLdapPort));
+    File gitBaseDir = new File("./git-base-dir");
+    if (gitBaseDir.exists() && gitBaseDir.isDirectory() && deleteDirectory(gitBaseDir)) {
+      log.info("./git-base-dir is ready for new creation");
+    }
+  }
+
+  /**
+   * Tear down.
+   */
+  @AfterAll
+  static void tearDown() {
     File gitBaseDir = new File("./git-base-dir");
     if (gitBaseDir.exists() && gitBaseDir.isDirectory() && deleteDirectory(gitBaseDir)) {
       log.info("./git-base-dir was deleted");
